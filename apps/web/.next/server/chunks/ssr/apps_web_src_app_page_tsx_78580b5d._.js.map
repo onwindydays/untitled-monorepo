@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/user/untitled-monorepo/apps/web/src/app/page.tsx"],"sourcesContent":["// src/app/page.tsx\n\"use client\"; // Add this line!\nimport React from 'react';\nimport TopBar from '@/components/TopBar'; // Fixed path\nimport BottomMenu from '@/components/BottomMenu'; // Fixed path\nimport ThreeViewer from '@/components/ThreeViewer'; // Fixed path\n\nexport default function Home() {\n  const navigate = (page:string) => {\n    console.log('navigate to', page);\n    // implement routing later with next/navigation\n  };\n\n  return (\n    <div className=\"min-h-screen relative pb-20\"> {/* Added pb-20 to avoid overlap */}\n      <TopBar onOpenOptions={() => console.log('open options')} />\n      <main className=\"p-4\">\n        <ThreeViewer />\n      </main>\n      <BottomMenu onNavigate={navigate} />\n    </div>\n  );\n}"],"names":[],"mappings":"AAAA,mBAAmB;;;;;;;;;;;;;;;;;;;;;AACnB,cAAc,iBAAiB;;;;;AAMhB,SAAS;IACtB,MAAM,WAAW,CAAC;QAChB,QAAQ,GAAG,CAAC,eAAe;IAC3B,+CAA+C;IACjD;IAEA,qBACE,8OAAC;QAAI,WAAU;;YAA8B;0BAC3C,8OAAC;gBAAO,eAAe,IAAM,QAAQ,GAAG,CAAC;;;;;;0BACzC,8OAAC;gBAAK,WAAU;0BACd,cAAA,8OAAC;;;;;;;;;;0BAEH,8OAAC;gBAAW,YAAY;;;;;;;;;;;;AAG9B","debugId":null}}]
+}
