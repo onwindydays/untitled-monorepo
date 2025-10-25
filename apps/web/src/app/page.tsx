@@ -1,23 +1,38 @@
-// src/app/page.tsx
-"use client"; // Add this line!
-import React from 'react';
-import TopBar from '@/components/TopBar'; // Fixed path
-import BottomMenu from '@/components/BottomMenu'; // Fixed path
-import ThreeViewer from '@/components/ThreeViewer'; // Fixed path
+// apps/web/src/app/page.tsx
+import { redirect } from 'next/navigation'
+import { createClient } from '../lib/supabase/server' 
+import TopBar from "../components/TopBar";
+import BottomMenu from "../components/BottomMenu"; // <-- This import is now fixed
+import ThreeViewer from "../components/ThreeViewer";
 
-export default function Home() {
-  const navigate = (page:string) => {
-    console.log('navigate to', page);
-    // implement routing later with next/navigation
-  };
+async function signOut() {
+  'use server'
+  const supabase = await createClient()
+  await supabase.auth.signOut()
+  return redirect('/login')
+}
+
+// No 'navigate' function needed here anymore
+
+export default async function HomePage() {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    redirect('/login')
+  }
 
   return (
-    <div className="min-h-screen relative pb-20"> {/* Added pb-20 to avoid overlap */}
-      <TopBar onOpenOptions={() => console.log('open options')} />
-      <main className="p-4">
-        <ThreeViewer />
-      </main>
-      <BottomMenu onNavigate={navigate} />
-    </div>
-  );
+    <main className="relative h-screen w-screen">
+      
+      {/* This 'TopBar' error is STILL expected. We fix it in the next step. */}
+      <TopBar user={user} signOut={signOut} />
+      
+      <ThreeViewer />
+      
+      {/* FIX: Render BottomMenu with no props. The error is now gone. */}
+      <BottomMenu />
+
+    </main>
+  )
 }

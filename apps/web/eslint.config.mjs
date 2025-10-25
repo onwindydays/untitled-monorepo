@@ -20,6 +20,22 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  
+  // --- ADD THIS OBJECT ---
+  // This adds the rule to ignore unused variables
+  // that start with an underscore (_).
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          "argsIgnorePattern": "^_",
+          "varsIgnorePattern": "^_",
+        },
+      ],
+    },
+  },
+  // -----------------------
 ];
 
 export default eslintConfig;
